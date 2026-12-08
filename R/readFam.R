@@ -512,7 +512,7 @@ readFam = function(famfile, useDVI = NA, Xchrom = FALSE, prefixAdded = "added_",
                        loci = loci, locusAttributes = locAttrs, matchLoci = TRUE,
                        prefixAdded = prefixAdded)
 
-      # TODO: Remove after dvir 3.5.1 is on CRAN
+      # TODO: Remove when compatibility with dvir < 3.5.1 is no longer needed
       if(!is.ped(p) && "Reference pedigree" %in% names(p))
         p = lapply(p, function(z) if(is.ped(z)) list(z) else z)
       p
@@ -720,7 +720,8 @@ parseUnidentified = function(x, verbose = TRUE) {
 
   # Bind to matrix
   datamatrix = do.call(rbind, vecs_ordered)
-  rownames(datamatrix) = id[rownames(datamatrix)]
+  if(!is.null(datamatrix))
+    rownames(datamatrix) = id[rownames(datamatrix)]
 
   ### return
   list(pedigrees = s, datamatrix = datamatrix)
@@ -847,7 +848,8 @@ parseFamily = function(x, deduplicate, verbose = TRUE) {
 
   # Bind to matrix
   datamatrix = do.call(rbind, vecs_ordered)
-  rownames(datamatrix) = id[rownames(datamatrix)]
+  if(!is.null(datamatrix))
+    rownames(datamatrix) = id[rownames(datamatrix)]
 
   ### return
   list(pedigrees = pedigrees, datamatrix = datamatrix)
